@@ -23,6 +23,15 @@ def append_message(output: Path, event: events.NewMessage.Event) -> None:
     with output.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
 
+        if event.sender_id == "4375367589" and message.raw_text.startswith(("SELL", "BUY")):
+            stream.write("Order from VIP Scalping Don!\n")
+
+        if event.sender_id == "1209897023" and "These are my first orders for today" in message.raw_text:
+            stream.write("First orders from trading busters!\n")
+
+        if event.sender_id == "1209897023" and message.raw_text.startswith(("The sell stop order was triggered.", "The buy stop order was triggered.")):
+            stream.write("Second order from trading busters!\n")
+
 
 async def log_messages(api_id: int, api_hash: str, output: Path) -> None:
     state_dir = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "TelegramLogger"
