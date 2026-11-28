@@ -22,9 +22,25 @@ def append_message(output: Path, event: events.NewMessage.Event) -> None:
     }
     with output.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+        error = False
 
         if event.sender_id == "4375367589" and message.raw_text.startswith(("SELL", "BUY")):
             stream.write("Order from VIP Scalping Don!\n")
+            if message.raw_text.startswith("SELL"):
+                direction = "Sell"
+            elif message.raw_text.startswith("BUY"):
+                direction = "Buy"
+            else:
+                error = True
+                stream.write("No direction found!\n")
+
+            instrument = message.raw_text.partition("\n")[0].replace(("SELL", "BUY", " "), "")
+            if not instrument.strip():
+                error = True
+                stream.write("No instrument found!\n")
+
+            entry = message.raw_text.partition("\n")[2] # 1e getal pakken
+
 
         if event.sender_id == "1209897023" and "These are my first orders for today" in message.raw_text:
             stream.write("First orders from trading busters!\n")
