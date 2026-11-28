@@ -24,7 +24,7 @@ def append_message(output: Path, event: events.NewMessage.Event) -> None:
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-async def log_messages(api_id: int, api_hash: str, phone_number: str, output: Path) -> None:
+async def log_messages(api_id: int, api_hash: str, output: Path) -> None:
     state_dir = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "TelegramLogger"
     state_dir.mkdir(parents=True, exist_ok=True)
     output = output.expanduser().resolve()
@@ -33,7 +33,6 @@ async def log_messages(api_id: int, api_hash: str, phone_number: str, output: Pa
         pass
 
     client = TelegramClient(str(state_dir / "account"), api_id, api_hash)
-    client.start(phone=phone_number)
     write_failure: asyncio.Future[None] = asyncio.get_running_loop().create_future()
 
     @client.on(events.NewMessage(incoming=True))
@@ -71,7 +70,6 @@ def main() -> None:
     args = parser.parse_args()
     api_id_text = os.environ.get("TELEGRAM_API_ID", "34816643")
     api_hash = os.environ.get("TELEGRAM_API_HASH", "565dde06f9bedbd7562a451b64480b41").strip()
-    phone_number = "+31647649353"
     try:
         api_id = int(api_id_text)
     except ValueError:
@@ -83,7 +81,7 @@ def main() -> None:
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
     try:
-        asyncio.run(log_messages(api_id, api_hash, phone_number, args.output))
+        asyncio.run(log_messages(api_id, api_hash, args.output))
     except KeyboardInterrupt:
         logging.info("Logger stopped.")
 
