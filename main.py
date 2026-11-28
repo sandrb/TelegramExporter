@@ -68,8 +68,8 @@ def main() -> None:
         help="Text file to append to (default: local TelegramLogger data directory).",
     )
     args = parser.parse_args()
-    api_id_text = os.environ.get("TELEGRAM_API_ID", "")
-    api_hash = os.environ.get("TELEGRAM_API_HASH", "").strip()
+    api_id_text = os.environ.get("TELEGRAM_API_ID", "34816643")
+    api_hash = os.environ.get("TELEGRAM_API_HASH", "565dde06f9bedbd7562a451b64480b41").strip()
     try:
         api_id = int(api_id_text)
     except ValueError:
