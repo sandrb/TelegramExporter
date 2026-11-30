@@ -30,10 +30,10 @@ def append_message(output: Path, event: events.NewMessage.Event) -> None:
             signal = parse_signal_Don.parse_signal(message.raw_text)
             stream.write(json.dumps(signal, ensure_ascii=False) + "\n")
 
-        if event.sender_id == "1209897023" and "These are my first orders for today" in message.raw_text:
+        if event.sender_id == "-1001209897023" and "These are my first orders for today" in message.raw_text:
             stream.write("First orders from trading busters!\n")
 
-        if event.sender_id == "1209897023" and message.raw_text.startswith(("The sell stop order was triggered.", "The buy stop order was triggered.")):
+        if event.sender_id == "-1001209897023" and message.raw_text.startswith(("The sell stop order was triggered.", "The buy stop order was triggered.")):
             stream.write("Second order from trading busters!\n")
 
 
