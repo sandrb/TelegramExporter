@@ -30,7 +30,6 @@ def append_message(output: Path, event: events.NewMessage.Event) -> None:
             stream.write(message.raw_text)
             stream.write("\n")
 
-
         if event.sender_id == "-1004375367589" and message.raw_text.startswith(("SELL", "BUY")):
             stream.write("Order from VIP Scalping Don!\n")
             signal = parse_signal_Don.parse_signal(message.raw_text)
