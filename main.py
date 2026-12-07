@@ -41,10 +41,10 @@ def append_message(output: Path, event: events.NewMessage.Event) -> None:
             signal = parse_signal_Don.parse_signal(message.raw_text)
             stream.write(json.dumps(signal, ensure_ascii=False) + "\n")
 
-        if event.sender_id == "-1001209897023" and "These are my first orders for today" in message.raw_text:
+        if event.sender_id == "-1001209897023" and message.raw_text.find("These are my first orders for today") != -1:
             stream.write("First orders from trading busters!\n")
 
-        if event.sender_id == "-1001209897023" and message.raw_text.startswith(("The sell stop order was triggered.", "The buy stop order was triggered.")):
+        if event.sender_id == "-1001209897023" and message.raw_text.find("stop order was triggered.") != -1:
             stream.write("Second order from trading busters!\n")
 
 
@@ -85,10 +85,10 @@ async def log_messages(api_id: int, api_hash: str, output: Path) -> None:
 
 
 def main() -> None:
-    state_dir = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "TelegramLogger"
+    file_location = """C:\\Users\\sbreu\\stack\\Trading\\messages.txt"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output", type=Path, default=state_dir / "messages.txt",
+        "--output", type=Path, default=file_location,
         help="Text file to append to (default: local TelegramLogger data directory).",
     )
     args = parser.parse_args()
